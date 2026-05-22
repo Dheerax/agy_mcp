@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.antigravitycli/
+*.png
+*.svg
+*.raw.log
+mcp-test-err.txt
+.env

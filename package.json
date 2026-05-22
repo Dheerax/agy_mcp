@@ -1,0 +1,33 @@
+{
+  "name": "agy-mcp-bridge",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) bridge to control Antigravity CLI TUI via PTY",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "pty",
+    "antigravity",
+    "terminal"
+  ],
+  "author": "Dheerax",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "chokidar": "^5.0.0",
+    "node-pty": "^1.1.0",
+    "strip-ansi": "^6.0.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/uuid": "^9.0.8",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
