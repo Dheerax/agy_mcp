@@ -9,6 +9,21 @@ Instead of Claude Code doing all the work itself, it can delegate tasks to `agy`
 - Agy runs them in the background (image generation, code scaffolding, test writing, etc.)
 - Claude monitors via push events and reacts to prompts — no polling
 
+## MCP Client Compatibility
+
+The bridge is a standard MCP server — any MCP-capable client can use it:
+
+| Client | MCP Support | Notes |
+|---|---|---|
+| **Claude Code** | Full | CLAUDE.md + Monitor tool + slash commands all work |
+| **VS Code** | Full (v1.102+, GA July 2025) | Configure via `.vscode/mcp.json` or Settings → MCP |
+| **Cursor** | Yes | Works; use system prompt for workflow instructions |
+| **Windsurf** | Yes | Works; use system prompt for workflow instructions |
+| **JetBrains IDEs** | Yes (2025.2+) | Via AI Assistant MCP integration |
+| **Claude Desktop** | Full | Add to `claude_desktop_config.json` |
+
+> For non-Claude Code clients: the MCP tools (`agy_start`, `agy_read`, etc.) work as-is. The Claude-specific features (CLAUDE.md guidance, `Monitor` tool, slash commands) don't apply — paste the workflow guide into your client's system/rules prompt instead.
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) v18+
