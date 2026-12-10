@@ -357,20 +357,25 @@ Auto:  use agy_classify(task) to preview which model the classifier picks.
 
 ---
 
-## Image generation (IMPORTANT)
+## Image generation (IMPORTANT) - Nano Banana 3
 
-agy has a built-in GenerateImage tool that produces real PNG images via Google AI.
-To use it, the task prompt MUST explicitly say to generate an image and save it as a .png file.
+agy's image work now runs on Nano Banana 3 (gemini-nano-banana-3) through its built-in
+image-generator subagent (tool generate_image: Prompt, ImageName, ImagePaths, AspectRatio).
+It supports real transparent PNGs, editing/multi-reference via ImagePaths and 7 aspect ratios.
 
-Good prompt:  "Generate an image of X and save it to S:/project/background.png"
-Bad prompt:   "Create a background for the page" ← agy will write SVG/code instead
+PREFER the nb3 CLI over agy_start for images (it is faster, deterministic, verifies alpha
+and retries NB3 503 capacity errors). Run it via Bash:
+  nb3 gen "prompt" -o out.png [-t] [--icon] [--ref a.png] [--aspect 16:9]
+  nb3 cutout photo.jpg -o subject.png          # real photo -> transparent cutout
+  nb3 edit in.jpg "recolour only X to #14b8a6" -o out.png
+  nb3 set a="..." b="..." --style "..." --outdir icons -t   # consistent family
+  nb3 check out.png                            # Read the preview sheet, not the RGBA file
+(layers / svg / upscale / 4K need a billed Gemini API key; see the nano-banana skill.)
 
-When building HTML that needs a generated background image, split into two steps:
-  1. agy_start("Generate an image of <description>, save to <path>/bg.png") → wait for idle
-  2. agy_start("Build the HTML referencing bg.png as the background image, save to <path>/index.html")
-
-Never ask agy to "generate an image" inside a larger multi-task prompt — it will skip the image
-and use code (SVG/canvas) instead. Always make image generation its own dedicated session.
+If you must use agy_start: give image generation its own dedicated session, say explicitly
+"use your image-generator subagent" and give the absolute save path. Never bundle it into a
+larger task, or agy will draw SVG/canvas instead. The agent may misreport transparency
+("rendered on white") even when the file has real alpha, so check the file, not the reply.
 
 ---
 

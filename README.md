@@ -72,7 +72,7 @@ claude mcp list
 | **Classifier** | Score tasks to decide whether to delegate and which model to use |
 | **Stale detection** | Detect hung sessions; attempt soft recovery before marking stale |
 | **Structured logs** | JSON log file at `~/.agy-bridge/logs/bridge.log`; per-session raw logs |
-| **Image generation** | Agy can generate real PNG images via Google AI Pro — use dedicated sessions |
+| **Image generation** | Nano Banana 3 via agy's image-generator subagent (transparent PNG, edits, references); prefer the `nb3` CLI |
 
 ## Async Workflow
 
@@ -101,21 +101,19 @@ Statuses: `running` · `idle` · `waiting_input` · `stale` · `done` · `contra
 | `/agy_quota` | Check flash/pro quota remaining |
 | `/agy_kill` | Interactively kill one or all sessions |
 
-## Image Generation
+## Image Generation (Nano Banana 3)
 
-Agy has a built-in `GenerateImage` tool (Google AI Pro). To use it correctly, give it a **dedicated session** with an explicit save path:
+Agy's image work runs on **Nano Banana 3** (`gemini-nano-banana-3`) through its built-in `image-generator` subagent (`generate_image`: `Prompt`, `ImageName`, `ImagePaths`, `AspectRatio`). It supports real alpha PNGs, edits and multi-reference, on Google AI Pro at no extra cost.
+
+For images, prefer the `nb3` CLI (`~/.local/bin/nb3`), which wraps this backend and adds alpha checks, capacity retries and consistent sets:
 
 ```
-# Good — dedicated session, explicit path
-agy_start("Generate an image of a cyberpunk city at night, save to /path/to/bg.png")
-
-# Bad — bundled with other work (agy will use SVG/code instead)
-agy_start("Build a website with a generated background image")
+nb3 gen "minimal teal paper plane icon" -o plane.png -t --icon
+nb3 cutout product.jpg -o product.png
+nb3 set home="a house" cart="a cart" --style "3D clay, emerald #10b981" --outdir icons -t
 ```
 
-For HTML that needs a generated background, split into two sequential sessions:
-1. Generate the image → wait for idle
-2. Build the HTML referencing the saved PNG
+If you use `agy_start` directly, give the image its own dedicated session that names the image-generator subagent and an absolute save path. Bundled into a bigger task, agy falls back to SVG/canvas code.
 
 ## All MCP Tools
 
